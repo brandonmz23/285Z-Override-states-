@@ -1,4 +1,9 @@
 #include "rw-config.h"
+#include "main.h"
+#include "Subsystems/intake.h"
+#include "Subsystems/toggle.h"
+#include "Subsystems/bucket.h"
+
 
 void runAutonomous() {
   
@@ -15,7 +20,34 @@ void runDriver() {
   while (true) {
     
     driverArcade(stick(pros::E_CONTROLLER_ANALOG_LEFT_Y), stick(pros::E_CONTROLLER_ANALOG_RIGHT_X));
-    
+
+    //controls
+    bool up = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_R1);
+    bool down = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_R2);
+
+    bool in = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_L1);
+    bool out = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_L2);
+
+    bool a = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_A); //intake
+    bool x = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_X); //toggle
+    bool y = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_Y); //bucket
+
+
+    if(up){
+      t += 70;
+      if(t >3500){ t = 3500; }
+      pros::delay(20);
+    }
+
+    if(down){
+      t -= 70;
+      if(t <0){ t = 0; }
+      pros::delay(20);
+    }
+
+    if (a){ toggle(75); } else if(!a) { toggle(0); }
+    if (x){ intake(75); } else if(!x) { intake(0); }
+    if (y){ dump(1); } else if(!y) { dump(0); }
 
     pros::delay(10);
   }

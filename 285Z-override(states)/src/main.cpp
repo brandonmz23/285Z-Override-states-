@@ -1,16 +1,25 @@
 #include "main.h"
 #include "rw-config.h"
+#include "Subsystems/lift.h"
 
-
-
-
-
-void initialize(){runPreAutonomous();}
+//pid 
+int e = 0, t = 0;
+PID pid(0,0,0);
+void pidLift(void*x){
+    while(true){
+        double pos = l.get_position(); 
+        pid.setTarget(t);
+        double output = pid.update(pos);
+        lift(output);
+        pros::delay(5); // tried 50 -> 10 ->5 makes it more responsive
+    }
+}
+void initialize(){ runPreAutonomous(); }
 
 void disabled(){}
 
 void competition_initialize(){}
 
-void autonomous() {runAutonomous();}
+void autonomous() { runAutonomous(); }
 
-void opcontrol() {runDriver();}
+void opcontrol() { runDriver(); }
