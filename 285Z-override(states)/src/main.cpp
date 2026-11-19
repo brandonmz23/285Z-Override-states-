@@ -14,7 +14,10 @@ void pidLift(void*x){
         pros::delay(5); // tried 50 -> 10 ->5 makes it more responsive
     }
 }
-void initialize(){ runPreAutonomous(); }
+void initialize(){
+    pros::Task liftPid(pidLift, (void*)0);
+    runPreAutonomous(); 
+}
 
 void disabled(){}
 
