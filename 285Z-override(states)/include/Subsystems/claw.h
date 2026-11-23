@@ -1,5 +1,5 @@
 #pragma once
 #include "main.h"
 
-extern void score();
-extern void ascore();
+extern void score(int x);
+extern void ascore(int x);
