@@ -60,12 +60,25 @@ void runDriver() {
       pros::delay(20);
     }
 
-    if (x){ toggle(75); } else if(!a) { toggle(0); }
-    if (a){ intake(75); } else if(!x) { intake(0); }
+    if (x){ toggle(75); } else if(!x) { toggle(0); }
+    //if (a){ intake(75); } else if(!a) { intake(0); }
     if (y){ dump(1); } else if(!y) { dump(0); }
 
     if (in){ score(100); } else if(!in && !out) { score(0); }
     if (out){ score(-100); } else if(!out && !in) { score(0); }
+
+    //color sensor test
+    // if ((o.get_proximity()<200 )&&(o.get_hue() < 20 || o.get_hue()>340)){
+    //   intake(75);
+    // } else { intake(0);}
+
+
+    //ds test 
+    // if (d.get()<200 && d.get()>100){
+    //   intake(75);
+    // } else { intake(0);}
+
+
 
     pros::delay(10);
   }
