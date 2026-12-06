@@ -95,5 +95,6 @@ void runPreAutonomous() {
   addAuton("Tuning Test", exampleAuton);
   addAuton("Async Example", asyncExample);
   addAuton("Drive Calibration", calibrateDrive); 
+  addAuton("Skills", skills); 
   startAutonSelector();
 }
