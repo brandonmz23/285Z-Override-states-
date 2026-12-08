@@ -19,6 +19,48 @@ void exampleAuton() {
 }
 
 
+void skills(){
+  setPose(-62,50,90);
+  moveToPoint(-47,50, 1,3000,true,8);
+  turnToAngle(180,2000,true,8);
+  moveToPoint(-47,30, 1,3000);
+  moveToPoint(-47,59, -1,3000);
+  turnToAngle(270,2000,true,8);
+  moveToPoint(-59.5,59.5, 1,3000);
+
+  //reset at load
+  setPose(-59.5,59.5,270);
+  moveToPoint(-47,59, -1,3000);
+  turnToPoint(-7,7,1,3000);
+  moveToPoint(-7,7,1,3000);
+
+  //cycle from mid
+  moveToPoint(-47,59, -1,3000);
+  turnToAngle(270,2000,true,8);
+  moveToPoint(-59.5,59.5, 1,3000);
+  setPose(-59.5,59.5,270);
+  moveToPoint(-47,59, -1,3000);
+  turnToPoint(-7,7,1,3000);
+  moveToPoint(-7,7,1,3000);
+
+
+  //alliance
+  moveToPoint(-47,59, -1,3000);
+  turnToAngle(270,2000,true,8);
+  moveToPoint(-59.5,59.5, 1,3000);
+  setPose(-59.5,59.5,270);
+  moveToPoint(-47,59, -1,3000);
+  turnToAngle(180,2000,true,4);
+  // moveToPoint(-47,30, 1,3000);
+  // moveToPoint(-47,59, -1,3000);
+  // turnToAngle(270,2000,true,8);
+  // moveToPoint(-59.5,59.5, 1,3000);
+  // setPose(-59.5,59.5,270);
+
+  //sh sim/run-sim.sh "Skills" --start -62,50,90 --time 60
+}
+
+
 /*
  * asyncExample
  * Shows background motions: start a move, run the intake while it drives, and stop it early with a sensor.

@@ -3,11 +3,12 @@
 #include "Subsystems/lift.h"
 
 //pid 
+
 int e = 0, t = 0;
-PID pid(0,0,0);
+PID pid(2.0,0,0.0);
 void pidLift(void*x){
     while(true){
-        double pos = l.get_position(); 
+        double pos = li.get_position()/100.0; 
         pid.setTarget(t);
         double output = pid.update(pos);
         lift(output);
@@ -15,6 +16,7 @@ void pidLift(void*x){
     }
 }
 void initialize(){
+    li.set_position(0);
     pros::Task liftPid(pidLift, (void*)0);
     runPreAutonomous(); 
 }

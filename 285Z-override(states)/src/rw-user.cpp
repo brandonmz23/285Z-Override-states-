@@ -3,6 +3,8 @@
 #include "Subsystems/intake.h"
 #include "Subsystems/toggle.h"
 #include "Subsystems/bucket.h"
+#include "Subsystems/claw.h"
+
 
 
 void runAutonomous() {
@@ -14,9 +16,12 @@ double stick(pros::controller_analog_e_t axis) {
   return controller_1.get_analog(axis) * 100.0 / 127.0;
 }
 
+
+
 void runDriver() {
   stopChassis(pros::MotorBrake::coast);
   heading_correction = false;
+  bool lup = false, ldown = false;
   while (true) {
     
     driverArcade(stick(pros::E_CONTROLLER_ANALOG_LEFT_Y), stick(pros::E_CONTROLLER_ANALOG_RIGHT_X));
@@ -34,20 +39,46 @@ void runDriver() {
 
 
     if(up){
-      t += 70;
+      if (!lup){
+      t += 50;
+      lup = true;
+      } else if (lup){
+        lup = false;
+      }
       if(t >3500){ t = 3500; }
       pros::delay(20);
     }
 
     if(down){
-      t -= 70;
+       if (!ldown){
+      t -= 50;
+      ldown = true;
+      } else if (ldown){
+        ldown = false;
+      }
       if(t <0){ t = 0; }
       pros::delay(20);
     }
 
-    if (a){ toggle(75); } else if(!a) { toggle(0); }
-    if (x){ intake(75); } else if(!x) { intake(0); }
+    if (x){ toggle(75); } else if(!x) { toggle(0); }
+    //if (a){ intake(75); } else if(!a) { intake(0); }
     if (y){ dump(1); } else if(!y) { dump(0); }
+
+    if (in){ score(100); } else if(!in && !out) { score(0); }
+    if (out){ score(-100); } else if(!out && !in) { score(0); }
+
+    //color sensor test
+    // if ((o.get_proximity()<200 )&&(o.get_hue() < 20 || o.get_hue()>340)){
+    //   intake(75);
+    // } else { intake(0);}
+
+
+    //ds test 
+    // if (d.get()<200 && d.get()>100){
+    //   intake(75);
+    // } else { intake(0);}
+
+
 
     pros::delay(10);
   }
@@ -64,5 +95,6 @@ void runPreAutonomous() {
   addAuton("Tuning Test", exampleAuton);
   addAuton("Async Example", asyncExample);
   addAuton("Drive Calibration", calibrateDrive); 
+  addAuton("Skills", skills); 
   startAutonSelector();
 }
