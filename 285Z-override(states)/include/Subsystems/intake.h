@@ -1,4 +1,4 @@
 #pragma once
 #include "main.h"
 
-extern void intake(int x);
+extern void intake(int a);
