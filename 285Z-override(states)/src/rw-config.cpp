@@ -3,8 +3,8 @@
 
 pros::Controller controller_1(pros::E_CONTROLLER_MASTER);
 
-pros::MotorGroup left_chassis({11 13}, pros::MotorGearset::blue);
-pros::MotorGroup right_chassis({-19 ,-20}, pros::MotorGearset::blue);
+pros::MotorGroup left_chassis({-11, -13}, pros::MotorGearset::blue);
+pros::MotorGroup right_chassis({19 ,20}, pros::MotorGearset::blue);
 
 
 pros::Imu inertial_sensor(21);

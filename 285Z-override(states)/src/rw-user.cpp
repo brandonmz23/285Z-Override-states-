@@ -4,6 +4,8 @@
 #include "Subsystems/toggle.h"
 #include "Subsystems/bucket.h"
 #include "Subsystems/claw.h"
+#include "Subsystems/lift.h"
+
 
 
 
@@ -39,24 +41,25 @@ void runDriver() {
 
 
     if(up){
-      if (!lup){
-      t += 50;
-      lup = true;
-      } else if (lup){
-        lup = false;
-      }
-      if(t >3500){ t = 3500; }
+      // if (!lup){
+      // t += 50;
+      // lup = true;
+      // } else if (lup){
+      //   lup = false;
+      // }
+      t = 30;
+      //if(t >3500){ t = 3500; }
       pros::delay(20);
     }
 
     if(down){
-       if (!ldown){
-      t -= 50;
-      ldown = true;
-      } else if (ldown){
-        ldown = false;
-      }
-      if(t <0){ t = 0; }
+      //  if (!ldown){
+      // ldown = true;
+      // } else if (ldown){
+      //   ldown = false;
+      // }
+      t = 0;
+      //if(t <0){ t = 0; }
       pros::delay(20);
     }
 
@@ -64,8 +67,12 @@ void runDriver() {
     //if (a){ intake(75); } else if(!a) { intake(0); }
     if (y){ dump(1); } else if(!y) { dump(0); }
 
-    if (in){ score(100); } else if(!in && !out) { score(0); }
-    if (out){ score(-100); } else if(!out && !in) { score(0); }
+    if (in){ ascore(100); } else if(!in && !out) { score(0); }
+    if (out){ ascore(-100); } else if(!out && !in) { score(0); }
+
+    // if (up){ lift(127);}
+    // if (down){ lift(-127);}
+
 
     //color sensor test
     // if ((o.get_proximity()<200 )&&(o.get_hue() < 20 || o.get_hue()>340)){
