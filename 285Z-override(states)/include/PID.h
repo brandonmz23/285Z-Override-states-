@@ -10,5 +10,6 @@ void setLiftTarget(double target);
 void setLiftSpeed(double speed);
 void updateLiftPID();
 
+extern void lift_Manual(double power);
 
 extern pros::MotorGroup lift_motors;

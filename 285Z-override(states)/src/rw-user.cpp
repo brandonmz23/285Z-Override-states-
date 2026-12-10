@@ -26,13 +26,14 @@ void runDriver() {
   bool lup = false, ldown = false;
   uint32_t lastLiftUpdate = 0;
   const int liftInterval = 100;
+  
   while (true) {
     
     driverArcade(stick(pros::E_CONTROLLER_ANALOG_LEFT_Y), stick(pros::E_CONTROLLER_ANALOG_RIGHT_X));
 
     //controls
-    // bool up = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_R1);
-    // bool down = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_R2);
+    bool up = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_R1);
+    bool down = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_R2);
 
     bool in = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_L1);
     bool out = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_L2);
@@ -102,22 +103,12 @@ void runDriver() {
     //   intake(75);
     // } else { intake(0);}
 
-    // const double liftPosition = lift_motors.get_position();
-      // Raise target by 300
-    if (controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-        setLiftTarget(lift_target_position + 300);
-    }
+    uint32_t now = pros::millis();
 
-    // Lower target by 300
-    if (controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
-        setLiftTarget(lift_target_position - 300);
-    }
+    if (up){lift_Manual(100); } else if(down) { lift_Manual(-100); } else { lift_Manual(0); }
 
-    // Return lift to zero
-    if (controller_1.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
-        setLiftTarget(0);
-    }
 
+  updateLiftPID();
 
     pros::delay(20);
   }

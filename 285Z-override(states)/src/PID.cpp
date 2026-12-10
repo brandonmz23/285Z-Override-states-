@@ -1,7 +1,7 @@
 #include "main.h"
 #include "PID.h"
 
-pros::MotorGroup lift_motors({-3,10}, pros::MotorCartridge::green);
+pros::MotorGroup lift_motors({-3,10}, pros::MotorCartridge::red);
 
 static const double kLiftStep = 300.0;
 static const double kLiftMaxTarget = 3900.0;
@@ -44,8 +44,16 @@ void lift_target(double target, double speed) {
     setLiftTarget(target);
 }
 
+double lift_manual = 0;
+void lift_Manual(double power){lift_manual = power;}
 
 void updateLiftPID() {
+
+    if (lift_manual != 0) {
+        lift_motors.move(lift_manual);
+        setLiftTarget(lift_motors.get_position());
+        return;
+    }
     const double kP = 0.9;
     const double kI = 0.0;
     const double kD = 1.6;

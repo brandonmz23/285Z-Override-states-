@@ -33,19 +33,19 @@
 //     }
 // }
 
-void liftPIDTask(void*) {
-    while (true) {
-        updateLiftPID();
-        pros::delay(10);
-    }
-}
+// void liftPIDTask(void*) {
+//     while (true) {
+//         updateLiftPID();
+//         pros::delay(10);
+//     }
+// }
 
 void initialize(){
     //li.set_position(36000);
     //l.set_zero_position();
     //pros::Task liftPid(pidLift, (void*)0);
-    pros::Task liftTask(liftPIDTask);
-    
+    //pros::Task liftTask(liftPIDTask);
+
     lift_motors.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 	lift_motors.tare_position();
     runPreAutonomous(); 
