@@ -9,13 +9,13 @@ pros::MotorGroup right_chassis({19 ,20}, pros::MotorGearset::blue);
 
 pros::Imu inertial_sensor(21);
 
-pros::Rotation horizontal_tracker(-10);
-pros::Rotation vertical_tracker(-11);
+pros::Rotation horizontal_tracker(22);
+pros::Rotation vertical_tracker(22);
 
-pros::Distance front_sensor(12);
-pros::Distance left_sensor(13);
-pros::Distance right_sensor(14);
-pros::Distance back_sensor(15);
+pros::Distance front_sensor(22);
+pros::Distance left_sensor(22);
+pros::Distance right_sensor(22);
+pros::Distance back_sensor(22);
 
 
 //Wheel/odom

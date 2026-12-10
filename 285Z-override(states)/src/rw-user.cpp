@@ -5,7 +5,7 @@
 #include "Subsystems/bucket.h"
 #include "Subsystems/claw.h"
 #include "Subsystems/lift.h"
-
+#include "PID.h"
 
 
 
@@ -19,20 +19,20 @@ double stick(pros::controller_analog_e_t axis) {
 }
 
 
-
+//controller_1.get_digital_new_press
 void runDriver() {
   stopChassis(pros::MotorBrake::coast);
   heading_correction = false;
   bool lup = false, ldown = false;
   uint32_t lastLiftUpdate = 0;
- const int liftInterval = 100;
+  const int liftInterval = 100;
   while (true) {
     
     driverArcade(stick(pros::E_CONTROLLER_ANALOG_LEFT_Y), stick(pros::E_CONTROLLER_ANALOG_RIGHT_X));
 
     //controls
-    bool up = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_R1);
-    bool down = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_R2);
+    // bool up = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_R1);
+    // bool down = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_R2);
 
     bool in = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_L1);
     bool out = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_L2);
@@ -42,25 +42,25 @@ void runDriver() {
     bool y = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_Y); //bucket
 
     
-    uint32_t now = pros::millis();
+    // uint32_t now = pros::millis();
 
-    if (up && now - lastLiftUpdate >= liftInterval) {
-        t += 500;
-         if (t > 7500) {
-            t = 7500;
-        }
-        lastLiftUpdate = now;
-    }
+    // if (up && now - lastLiftUpdate >= liftInterval) {
+    //     t += 500;
+    //      if (t > 7500) {
+    //         t = 7500;
+    //     }
+    //     lastLiftUpdate = now;
+    // }
 
-    if (down && now - lastLiftUpdate >= liftInterval) {
-        t -= 500;
+    // if (down && now - lastLiftUpdate >= liftInterval) {
+    //     t -= 500;
 
-        if (t < 0) {
-            t = 0;
-        }
+    //     if (t < 0) {
+    //         t = 0;
+    //     }
 
-        lastLiftUpdate = now;
-    }
+    //     lastLiftUpdate = now;
+    // }
     // if (up && !lup) {
     //     t += 1000;
     // }
@@ -102,9 +102,24 @@ void runDriver() {
     //   intake(75);
     // } else { intake(0);}
 
+    // const double liftPosition = lift_motors.get_position();
+      // Raise target by 300
+    if (controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+        setLiftTarget(lift_target_position + 300);
+    }
+
+    // Lower target by 300
+    if (controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+        setLiftTarget(lift_target_position - 300);
+    }
+
+    // Return lift to zero
+    if (controller_1.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+        setLiftTarget(0);
+    }
 
 
-    pros::delay(10);
+    pros::delay(20);
   }
 }
 
