@@ -1,6 +1,6 @@
 #include "rw-config.h"
-#include "lift.cpp"
-#include "claw.cpp"
+#include "Subsystems/lift.h"
+#include "Subsystems/claw.h"
 
 // IMPORTANT: Remember to add respective function declarations to include/rw-config.h
 // Then add each routine to the auton selector with addAuton() in runPreAutonomous() (src/rw-user.cpp)

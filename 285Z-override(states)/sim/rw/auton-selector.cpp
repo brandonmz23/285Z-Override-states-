@@ -3,6 +3,8 @@
 #include <string.h>
 #include "motor-control.h"
 #include "auton-selector.h"
+#include "main.cpp"
+
 
 // ============================================================================
 // INTERNAL STATE (DO NOT CHANGE)
@@ -145,7 +147,9 @@ void autonSelectorThread() {
       snprintf(text, sizeof(text), "x %6.1f  y %6.1f  h %6.1f   ", x_pos, y_pos, getInertialHeading());
       hw::screenText(8, 42, false, white, black, text);
       if (mcl_running) {
-        snprintf(text, sizeof(text), "MCL %.1fin %.1fms ", mcl_spread, mcl_cycle_msec);
+        //snprintf(text, sizeof(text), "MCL %.1fin %.1fms ", mcl_spread, mcl_cycle_msec);
+        snprintf(text, sizeof(text), "Target: %d | Position: %.0f | Output: %.2f\n",
+       t, pos, output);
         hw::screenText(276, 42, false, white, black, text);
       }
     }

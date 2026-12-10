@@ -24,6 +24,8 @@ void runDriver() {
   stopChassis(pros::MotorBrake::coast);
   heading_correction = false;
   bool lup = false, ldown = false;
+  uint32_t lastLiftUpdate = 0;
+ const int liftInterval = 100;
   while (true) {
     
     driverArcade(stick(pros::E_CONTROLLER_ANALOG_LEFT_Y), stick(pros::E_CONTROLLER_ANALOG_RIGHT_X));
@@ -39,36 +41,51 @@ void runDriver() {
     bool x = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_X); //toggle
     bool y = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_Y); //bucket
 
+    
+    uint32_t now = pros::millis();
 
-    if(up){
-      // if (!lup){
-      // t += 50;
-      // lup = true;
-      // } else if (lup){
-      //   lup = false;
-      // }
-      t = 30;
-      //if(t >3500){ t = 3500; }
-      pros::delay(20);
+    if (up && now - lastLiftUpdate >= liftInterval) {
+        t += 500;
+         if (t > 7500) {
+            t = 7500;
+        }
+        lastLiftUpdate = now;
     }
 
-    if(down){
-      //  if (!ldown){
-      // ldown = true;
-      // } else if (ldown){
-      //   ldown = false;
-      // }
-      t = 0;
-      //if(t <0){ t = 0; }
-      pros::delay(20);
+    if (down && now - lastLiftUpdate >= liftInterval) {
+        t -= 500;
+
+        if (t < 0) {
+            t = 0;
+        }
+
+        lastLiftUpdate = now;
     }
+    // if (up && !lup) {
+    //     t += 1000;
+    // }
+
+    // if (down && !ldown) {
+    //     t -= 1000;
+    //     if (t < 0) t = 0;
+    // }
+
+    // lup = up;
+    // ldown = down;
+
 
     if (x){ toggle(75); } else if(!x) { toggle(0); }
     //if (a){ intake(75); } else if(!a) { intake(0); }
     if (y){ dump(1); } else if(!y) { dump(0); }
 
-    if (in){ ascore(100); } else if(!in && !out) { score(0); }
-    if (out){ ascore(-100); } else if(!out && !in) { score(0); }
+    if (in){ ascore(-100); } else if(!in && !out) { score(0); }
+    if (out){ ascore(100); } else if(!out && !in) { score(0); }
+
+
+    // if (up){ lift(100); } else if(!up && !down) { lift(0); }
+    // if (down){ lift(-100); } else if(!up && !down) { lift(0); }
+
+
 
     // if (up){ lift(127);}
     // if (down){ lift(-127);}
@@ -103,5 +120,7 @@ void runPreAutonomous() {
   addAuton("Async Example", asyncExample);
   addAuton("Drive Calibration", calibrateDrive); 
   addAuton("Skills", skills); 
+
   startAutonSelector();
+
 }
