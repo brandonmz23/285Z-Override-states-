@@ -108,7 +108,7 @@ void runDriver() {
     if (up){lift_Manual(100); } else if(down) { lift_Manual(-100); } else { lift_Manual(0); }
 
 
-  updateLiftPID();
+    updateLiftPID();
 
     pros::delay(20);
   }
@@ -122,10 +122,10 @@ void runPreAutonomous() {
   //MCL
   startMcl();
 
+  addAuton("Skills", skills); 
   addAuton("Tuning Test", exampleAuton);
   addAuton("Async Example", asyncExample);
   addAuton("Drive Calibration", calibrateDrive); 
-  addAuton("Skills", skills); 
 
   startAutonSelector();
 
