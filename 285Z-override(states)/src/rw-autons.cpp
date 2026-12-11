@@ -8,56 +8,84 @@
 
 void exampleAuton() {
   // Use this for tuning linear and turn pid
-  driveTo(60, 3000);
+  // driveTo(60, 3000);
   turnToAngle(90, 2000);
-  turnToAngle(135, 2000);
-  turnToAngle(150, 2000);
-  turnToAngle(160, 2000);
-  turnToAngle(165, 2000);
-  turnToAngle(0, 2000);
-  driveTo(-60, 3000);
+  // turnToAngle(135, 2000);
+  // turnToAngle(150, 2000);
+  // turnToAngle(160, 2000);
+  // turnToAngle(165, 2000);
+  // turnToAngle(0, 2000);
+  // driveTo(-60, 3000);
 }
 
 
 void skills(){
-  setPose(-62,50,90);
-  moveToPoint(-47,50, 1,3000,true,8);
-  turnToAngle(180,2000,true,8);
-  moveToPoint(-47,30, 1,3000);
-  moveToPoint(-47,59, -1,3000);
-  turnToAngle(270,2000,true,8);
-  moveToPoint(-59.5,59.5, 1,3000);
-
-  //reset at load
-  setPose(-59.5,59.5,270);
-  moveToPoint(-47,59, -1,3000);
-  turnToPoint(-7,7,1,3000);
-  moveToPoint(-7,7,1,3000);
-
-  //cycle from mid
-  moveToPoint(-47,59, -1,3000);
-  turnToAngle(270,2000,true,8);
-  moveToPoint(-59.5,59.5, 1,3000);
-  setPose(-59.5,59.5,270);
-  moveToPoint(-47,59, -1,3000);
-  turnToPoint(-7,7,1,3000);
-  moveToPoint(-7,7,1,3000);
-
-
-  //alliance
-  moveToPoint(-47,59, -1,3000);
-  turnToAngle(270,2000,true,8);
-  moveToPoint(-59.5,59.5, 1,3000);
-  setPose(-59.5,59.5,270);
-  moveToPoint(-47,59, -1,3000);
-  turnToAngle(180,2000,true,4);
+  // setPose(-62,50,90);
+  // moveToPoint(-47,50, 1,3000,true,8);
+  // turnToAngle(180,2000,true,8);
   // moveToPoint(-47,30, 1,3000);
   // moveToPoint(-47,59, -1,3000);
   // turnToAngle(270,2000,true,8);
   // moveToPoint(-59.5,59.5, 1,3000);
+
+  // //reset at load
   // setPose(-59.5,59.5,270);
+  // moveToPoint(-47,59, -1,3000);
+  // turnToPoint(-7,7,1,3000);
+  // moveToPoint(-7,7,1,3000);
+
+  // //cycle from mid
+  // moveToPoint(-47,59, -1,3000);
+  // turnToAngle(270,2000,true,8);
+  // moveToPoint(-59.5,59.5, 1,3000);
+  // setPose(-59.5,59.5,270);
+  // moveToPoint(-47,59, -1,3000);
+  // turnToPoint(-7,7,1,3000);
+  // moveToPoint(-7,7,1,3000);
+
+
+  // //alliance
+  // moveToPoint(-47,59, -1,3000);
+  // turnToAngle(270,2000,true,8);
+  // moveToPoint(-59.5,59.5, 1,3000);
+  // setPose(-59.5,59.5,270);
+  // moveToPoint(-47,59, -1,3000);
+  // turnToAngle(180,2000,true,4);
+  // // moveToPoint(-47,30, 1,3000);
+  // // moveToPoint(-47,59, -1,3000);
+  // // turnToAngle(270,2000,true,8);
+  // // moveToPoint(-59.5,59.5, 1,3000);
+  // // setPose(-59.5,59.5,270);
 
   //sh sim/run-sim.sh "Skills" --start -62,50,90 --time 60
+  setPose(-62,50,90);
+ curveCircle(90,-24,1000); // fix
+ resetPositionBack();
+ resetPositionRight();
+ moveToPoint(-47,30, 1,3000,true,8);
+ pros::delay(100);
+ ascore(-127); //may need lift
+ pros::delay(100);
+ moveToPoint(-47,59, -1,3000);
+ resetPositionBack();
+ resetPositionRight();
+ turnToAngle(180,2000,true,8);
+ moveToPoint(-59,59, 1,3000);
+ setPose(-59,59, 180);
+ moveToPoint(-47,59, -1,3000);
+
+
+ //turn to mid
+ turnToAngle(141,2000,true,8);
+ moveToPoint(-7,7, 1,3000);
+ pros::delay(100);
+ ascore(-127); //may need lift
+ pros::delay(100);
+ moveToPoint(-47,59, -1,3000);
+ resetPositionBack();
+ resetPositionRight();
+
+
 }
 
 

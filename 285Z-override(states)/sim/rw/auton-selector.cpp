@@ -3,7 +3,6 @@
 #include <string.h>
 #include "motor-control.h"
 #include "auton-selector.h"
-#include "main.cpp"
 
 
 // ============================================================================
