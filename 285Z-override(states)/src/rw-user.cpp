@@ -38,12 +38,14 @@ void runDriver() {
     bool in = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_L1);
     bool out = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_L2);
 
-    bool a = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_A); //intake
+    
     bool x = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_X); //toggle
     bool y = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_Y); //bucket
 
     
     // uint32_t now = pros::millis();
+    bool a = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_A);
+    bool b = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_B);
 
     // if (up && now - lastLiftUpdate >= liftInterval) {
     //     t += 500;
@@ -120,12 +122,13 @@ void runPreAutonomous() {
   // odom tracking 
   startOdometry();
   //MCL
-  startMcl();
+  //startMcl();
 
   addAuton("Skills", skills); 
   addAuton("Tuning Test", exampleAuton);
   addAuton("Async Example", asyncExample);
   addAuton("Drive Calibration", calibrateDrive); 
+  addAuton("Left Faster", game_auto_left_faster);
 
   startAutonSelector();
 
