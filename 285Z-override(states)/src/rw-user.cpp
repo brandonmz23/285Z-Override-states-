@@ -30,9 +30,43 @@ void runDriver() {
     bool in = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_L1);
     bool out = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_L2);
 
-    bool a = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_A); //intake
+    
     bool x = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_X); //toggle
     bool y = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_Y); //bucket
+
+    // uint32_t now = pros::millis();
+    bool a = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_A);
+    bool b = controller_1.get_digital(pros::E_CONTROLLER_DIGITAL_B);
+
+    // if (up && now - lastLiftUpdate >= liftInterval) {
+    //     t += 500;
+    //      if (t > 7500) {
+    //         t = 7500;
+    //     }
+    //     lastLiftUpdate = now;
+    // }
+
+    // if (down && now - lastLiftUpdate >= liftInterval) {
+    //     t -= 500;
+
+    //     if (t < 0) {
+    //         t = 0;
+    //     }
+
+    //     lastLiftUpdate = now;
+    // }
+    // if (up && !lup) {
+    //     t += 1000;
+    // }
+
+    // if (down && !ldown) {
+    //     t -= 1000;
+    //     if (t < 0) t = 0;
+    // }
+
+    // lup = up;
+    // ldown = down;
+
 
     if (x){ toggle(75); } else if(!x) { toggle(0); }
     if (a){ intake(75); } else if(!a) { intake(0); }
@@ -58,10 +92,10 @@ void runPreAutonomous() {
   //startMcl();
 
   addAuton("Tuning Test", exampleAuton);
-
   addAuton("Skills", skills); 
   addAuton("Async Example", asyncExample);
   addAuton("Drive Calibration", calibrateDrive); 
+  addAuton("Left Faster", game_auto_left_faster);
 
   startAutonSelector();
 
