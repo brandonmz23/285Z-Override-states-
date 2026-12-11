@@ -21,8 +21,9 @@ void exampleAuton() {
 
   // setPose(0,0,90);
   // driveTo(12,3000,true,12);
-  lift_Manual(1000);
-  //lift_target(1000,127);
+  //lift_Manual(1000); 
+  lift_target(600,127);
+  pros::delay(600);
   // turnToAngle(180, 2000);
   // driveTo(24,3000,true,12);
 
