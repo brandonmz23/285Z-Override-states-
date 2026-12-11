@@ -7,7 +7,7 @@ pros::MotorGroup left_chassis({-11, -13}, pros::MotorGearset::blue);
 pros::MotorGroup right_chassis({19 ,20}, pros::MotorGearset::blue);
 
 
-pros::Imu inertial_sensor(21);
+pros::Imu inertial_sensor(18);
 
 pros::Rotation horizontal_tracker(22);
 pros::Rotation vertical_tracker(22);
@@ -23,7 +23,7 @@ double distance_between_wheels = 9.9;
 double wheel_distance_in = (36.0 / 60.0) * 3.25 * M_PI;
 
 double distance_kp = 1.1, distance_ki = 0.1, distance_kd = 7;
-double turn_kp = 0.05, turn_ki = 0, turn_kd = 0;
+double turn_kp = .125, turn_ki = 0, turn_kd = 0;
 double heading_correction_kp = 0.6, heading_correction_ki = 0, heading_correction_kd = 4;
 
 bool using_horizontal_tracker = false;  
