@@ -5,9 +5,17 @@
 
 // IMPORTANT: Remember to add respective function declarations to include/rw-config.h
 // Then add each routine to the auton selector with addAuton() in runPreAutonomous() (src/rw-user.cpp)
-// Format: returnType functionName() { code }
+// Format: returnType functionName() { code }'
+void align(double x){
+  double off = 0;
+  if(back_sensor.get_distance() < 7*2.54 || back_sensor.get_distance() > 7*2.54 ){
+    off = x- (back_sensor.get_distance()*0.0393701);
+     driveTo(off,5000,true,6);
+  }
+}
 
 void exampleAuton() {
+
 
   pros::Task liftTask([]{
     while(pros::competition::is_autonomous()) {
@@ -40,7 +48,7 @@ void exampleAuton() {
   driveTo(20,1000,true,6);
   ascore(-127);
   pros::delay(300);
-  driveTo(-30,1000,true,6);
+  align(7);
 
 }
 

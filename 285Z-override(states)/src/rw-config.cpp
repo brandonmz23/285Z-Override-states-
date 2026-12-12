@@ -15,7 +15,7 @@ pros::Rotation vertical_tracker(22);
 pros::Distance front_sensor(22);
 pros::Distance left_sensor(22);
 pros::Distance right_sensor(22);
-pros::Distance back_sensor(22);
+pros::Distance back_sensor(14);
 
 
 //Wheel/odom
