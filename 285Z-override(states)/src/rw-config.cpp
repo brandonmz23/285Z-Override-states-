@@ -12,7 +12,7 @@ pros::Imu inertial_sensor(18);
 pros::Rotation horizontal_tracker(22);
 pros::Rotation vertical_tracker(22);
 
-pros::Distance front_sensor(22);
+pros::Distance front_sensor(1);
 pros::Distance left_sensor(22);
 pros::Distance right_sensor(22);
 pros::Distance back_sensor(14);
