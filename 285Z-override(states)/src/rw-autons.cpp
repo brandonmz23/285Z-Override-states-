@@ -8,6 +8,13 @@
 // Format: returnType functionName() { code }
 
 void exampleAuton() {
+
+  pros::Task liftTask([]{
+    while(pros::competition::is_autonomous()) {
+      updateLiftPID();
+      pros::delay(10);
+    }
+  });
   // // Use this for tuning linear and turn pid
   // driveTo(48, 3000);
   // //turnToAngle(90, 2000);
@@ -19,14 +26,21 @@ void exampleAuton() {
   // driveTo(-48, 3000);
 
 
-  // setPose(0,0,90);
-  // driveTo(12,3000,true,12);
-  //lift_Manual(1000); 
-  lift_target(600,127);
-  pros::delay(600);
-  // turnToAngle(180, 2000);
-  // driveTo(24,3000,true,12);
-
+  setPose(0,0,90);
+  driveTo(16,30000,true,6);
+  lift_target(600,100); 
+  pros::delay(200);
+  turnToAngle(180, 2000);
+  driveTo(24,1000,true,6);
+  lift_target(0,100); 
+  pros::delay(300);
+  ascore(127);
+  driveTo(-30,1000,true,6);
+  turnToAngle(270, 2000);
+  driveTo(20,1000,true,6);
+  ascore(-127);
+  pros::delay(300);
+  driveTo(-30,1000,true,6);
 
 }
 
